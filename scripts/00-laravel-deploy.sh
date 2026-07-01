@@ -2,6 +2,11 @@
 echo "Running composer"
 composer install --no-dev --working-dir=/var/www/html
 
+echo "Setting up SQLite database"
+mkdir -p /var/www/html/database
+touch /var/www/html/database/database.sqlite
+chmod -R 775 /var/www/html/database
+
 echo "Caching config..."
 php artisan config:cache
 
